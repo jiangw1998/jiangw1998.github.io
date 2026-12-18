@@ -24,14 +24,25 @@ a:hover { border-bottom: 0; text-decoration: underline; text-underline-offset: 3
 .profile .emails { font-size: 16px; line-height: 1.55; margin: 0; }
 .emails a { display: inline-block; }
 .recruitment { margin: 3px 0 20px; line-height: 1.5; }
+.news-list { list-style: none; padding: 0; margin: .55em 0 .8em; }
+.news-list li { display: grid; grid-template-columns: 4.6em 1fr; align-items: baseline; line-height: 1.5; margin: .28em 0; }
+.news-list time { font: 600 .86em/1.5 Arial, sans-serif; font-variant-numeric: tabular-nums; color: #474e57; }
+.news-list .venue, .news-list [lang="en"] { white-space: nowrap; }
+.experience-list li { line-height: 1.45; }
+.experience-list ul { margin: .25em 0 .65em; }
+.experience-list ul > li { margin-bottom: .14em; }
+.team-leads { display: inline-block; max-width: 100%; }
+.team-leads a, .team-leads .lead-label, .lamda-name { white-space: nowrap; }
+.service-list { line-height: 1.4; }
 .project-list > li { margin-bottom: .55em; line-height: 1.4; }
 .home-page:not(.chinese-page) .project-list > li > b { display: block; }
 .home-page:not(.chinese-page) .project-list > li { margin-bottom: .8em; }
-.journal-service .journal-list { list-style-type: circle; margin: .35em 0 .6em; padding-left: 1.4em; }
-.journal-list > li { margin-bottom: .2em; line-height: 1.4; }
+.service-list ul { list-style-type: circle; margin: .35em 0 .6em; padding-left: 1.4em; }
+.service-list ul > li { margin-bottom: .2em; line-height: 1.4; }
 
 /* Keep the original numbered bibliography; venue and title share a line. */
-.publication-list { padding-left: 38px; }
+.publication-list { padding-left: 38px; overflow-wrap: anywhere; }
+.paper-links, .paper-authors b { white-space: nowrap; }
 .publication-list > li { margin-bottom: 18px; line-height: 1.4; }
 .publication-list > li:last-child { margin-bottom: 8px; }
 .publication-venue {
@@ -51,12 +62,13 @@ a:hover { border-bottom: 0; text-decoration: underline; text-underline-offset: 3
 .archive-back { font-size: 14px; margin: 14px 0 24px; }
 .publications-page #preprints { margin-top: 0; }
 
-/* Fit complete title rows on desktop while retaining readable mobile wrapping. */
+/* Let long titles wrap within the publication column. */
 @media (min-width: 1024px) {
   .paper-heading {
-    display: inline-block;
-    white-space: nowrap;
     font-size: min(1em, calc(1.65vw - 2px));
+  }
+  .paper-heading.long-title {
+    font-size: min(.95em, calc(1.57vw - 2px));
   }
 }
 
